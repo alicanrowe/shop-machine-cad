@@ -223,3 +223,22 @@ Dated, newest first. Each is also written into the reference it belongs to.
   every remaining hit is real. A guide that has to match a commercial honing guide can be fitted from the maker's
   published projection-vs-angle table alone: solve for the roller centre that gives each row's angle (3/4 in roller,
   17.54 mm behind and 15.63 mm below the chisel back matched Lie-Nielsen's table within 0.66°).
+- 2026-11-29 (floor-standing shop machines in a room model: a 21 in. bandsaw and a 12 in. jointer-planer): a machine
+  drawn as five painted boxes passed every plumbing check and failed the site gate's PRIMITIVE/DETAIL rules. What
+  made it pass as a real machine: the maker's spec sheet for every outside number (overall, footprint, table size and
+  height, throat, wheel and blade size, port size), then real features cut as solids, not scaled boxes: ribbed
+  underside on cast tables, miter slot and insert recess, trunnions in a saddle, a toothed blade at its real pitch,
+  a rack on the guide post, bearings 0.3 mm off the blade, finned TEFC motor, a helical head with a milled pocket
+  under each insert, corrugated flex hose with clamps, a blast gate with its slide. Check the built model's overall
+  box against the sheet's three numbers before looking at anything else (the first build was 4 in. too deep: a
+  fence handle and the motor stuck out).
+  Pipeline traps on the way to the web GLB: (1) an animation script that reads `node.matrix` zeroes every node that
+  carries `translation` instead, so the whole room collapses onto the origin and still exports cleanly: render one
+  view after every stage; (2) meshopt with quantised positions puts each animated node's mesh on a new unnamed child
+  node, so name-keyed checks and name-keyed animations lose every part: quantise normals only and keep positions
+  float when nodes are animated by name; (3) a check that caches a decoded copy by file name judges the old model
+  after you replace the file: clear the work folder or key the cache by content hash.
+  (4) a "floating part" check that samples a few hundred random vertices can miss a tyre's single contact line when a
+  re-crease splits the tyre into more vertices; parts you did not touch then read as new failures. Reproduce the
+  check on those parts alone, sweep the crease angle and keep the one that leaves untouched parts with the vertex
+  counts they had (35 degrees here, not the default 30), and say so in the PR.
